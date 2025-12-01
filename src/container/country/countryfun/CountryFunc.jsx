@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import State from '../../state/State';
 
 //hook:-Hooks allow functions to have access to state and other React features without using classes.
 //They provide a more direct API to React concepts like props, state, context, refs, and lifecycle.
@@ -29,6 +30,7 @@ function CountryFunc(props) {
             <h2>My Country Is: {name}</h2>
             <p>Our Population Is: {population}</p>
 
+            <State name={name}/>
             <button onClick={handleChange}>Change Country</button>
         </div>
     );
