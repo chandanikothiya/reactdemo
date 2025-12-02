@@ -14,12 +14,9 @@ function Counter_func(props) {
 
     return (
         <div>
-
             <button disabled={count == 0} onClick={handledec}>-</button>
             <span>{count}</span>
             <button disabled={count == 5} onClick={handleinc}>+</button>
-
-
         </div>
     );
 }
