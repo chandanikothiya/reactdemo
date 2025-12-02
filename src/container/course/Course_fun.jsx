@@ -11,6 +11,7 @@ function Course_fun(props) {
 
     return (
         <div>
+            <h1>function based</h1>
             <h2>Course: {cname}</h2>
             <Fees_fun cname={cname}/>
 

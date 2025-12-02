@@ -19,6 +19,7 @@ class Course extends Component {
     render() {
         return (
             <div>
+                <h1>class based</h1>
                 <h2>Course Name:{this.state.cname}</h2>
                 {/* <h3>{this.state.cname} Fess : {this.state.fees}</h3> */}
 

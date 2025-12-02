@@ -10,7 +10,7 @@ function App(props) {
       <h1>Hello</h1>
       {/* <Country/> */}
       {/* <CountryFunc/> */}
-      {/* <Course/> */}
+      <Course/>
       <Course_fun/>
     </div>
   );
