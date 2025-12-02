@@ -2,30 +2,36 @@ import React, { Component } from 'react';
 import Fees from '../fees/Fees';
 
 class Course extends Component {
+
     constructor(props) {
         super(props);
-        
+
         this.state = {
-            cname:'UIUX',
+            selectcourse: ''
         }
     }
-    
-    handlechange = () => {
+
+    handleSelect = (e) => {
+        console.log("ok", e.target.value);
+
         this.setState({
-            cname:"FullStack"
+            selectcourse: e.target.value
         })
     }
 
-    render() {
+
+    render() {   
+         console.log(this.state.selectcourse);     
         return (
             <div>
-                <h1>class based</h1>
-                <h2>Course Name:{this.state.cname}</h2>
-                {/* <h3>{this.state.cname} Fess : {this.state.fees}</h3> */}
-
-                <Fees cname={this.state.cname}/>
-
-                <button onClick={this.handlechange}>Change Course</button>
+                <select name="" id="" onChange={this.handleSelect}>
+                    <option value="0">--Select Course--</option>
+                    <option value="fullstack">Full Stack Development</option>
+                    <option value="uiux">UIUX</option>
+                    <option value="graphics">Graphics Development</option>
+                    <option value="python">Python</option>
+                </select>
+                <Fees selectcourse={this.state.selectcourse}/>
             </div>
         );
     }

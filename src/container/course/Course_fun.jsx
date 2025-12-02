@@ -3,19 +3,27 @@ import Fees_fun from '../fees/Fees_fun';
 
 function Course_fun(props) {
 
-    const [cname,setCname] = useState('UIUX');
+    const [selectedcourse, setSelectedCourse] = useState("");
 
-    const handleChange = () => {
-        setCname("Full Stack");
+    function handleSelect(e) {
+        console.log("ok", e.target.value);
+
+        setSelectedCourse(e.target.value);
     }
+
+    console.log(selectedcourse);
 
     return (
         <div>
-            <h1>function based</h1>
-            <h2>Course: {cname}</h2>
-            <Fees_fun cname={cname}/>
+            <select name="" id="" onChange={handleSelect}>
+                <option value="0">--Select Course--</option>
+                <option value="fullstack">Full Stack Development</option>
+                <option value="uiux">UIUX</option>
+                <option value="graphics">Graphics Development</option>
+                <option value="python">Python</option>
+            </select>
 
-            <button onClick={handleChange}>Change Course</button>
+            <Fees_fun selectcourse={selectedcourse}/>
         </div>
     );
 }
