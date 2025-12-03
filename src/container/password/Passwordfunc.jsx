@@ -4,7 +4,7 @@ function Passwordfunc(props) {
 
     const [pass,setPass] = useState(false)
 
-    function handleInput(e) {
+    function handleInput() {
         setPass(!pass);
     }
     
