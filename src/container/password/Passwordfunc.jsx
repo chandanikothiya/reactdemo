@@ -4,7 +4,7 @@ function Passwordfunc(props) {
 
     const [pass,setPass] = useState(false)
 
-    function handleInput() {
+    function handleInput(e) {
         setPass(!pass);
     }
     
@@ -12,7 +12,7 @@ function Passwordfunc(props) {
         <div>
             <h4>Function based</h4>
             <input type={pass ? "text" : "password"} placeholder='enter password' name='pass' id='pass'></input>
-            <button onClick={handleInput}>{pass ? <i className="fa-regular fa-eye"></i> : <i className="fa-solid fa-key"></i> }</button>
+            <button onClick={handleInput}>{pass ? <i className="fa-regular fa-eye"></i> : <i class="fa-solid fa-eye-slash"></i> }</button>
         </div>
     );
 }

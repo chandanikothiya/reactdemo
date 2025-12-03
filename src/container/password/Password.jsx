@@ -21,7 +21,7 @@ class Password extends Component {
             <div>
                 <h4>class based</h4>
                 <input type={this.state.pass ? "text" : "password"} name="pass" id="pass" placeholder='enter password' />
-                <button onClick={this.handleshow}>{this.state.pass ? <i className="fa-regular fa-eye"></i> : <i className="fa-solid fa-key"></i>}</button>
+                <button onClick={this.handleshow}>{this.state.pass ? <i className="fa-regular fa-eye"></i> : <i class="fa-solid fa-eye-slash"></i>}</button>
             </div>
         );
     }
