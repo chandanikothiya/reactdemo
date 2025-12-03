@@ -2,18 +2,17 @@ import React, { useState } from 'react';
 
 function Passwordfunc(props) {
 
-    const [showpass,setShowPass] = useState(false)
+    const [pass,setPass] = useState(false)
 
     function handleInput(e) {
-        setShowPass(!showpass);
+        setPass(!pass);
     }
-
-    console.log(showpass);
     
     return (
         <div>
-            <input type={showpass ? "text" : "password"} placeholder='enter password' name='pass' id='pass'></input>
-            <button onClick={handleInput}>{showpass ? <i className="fa-regular fa-eye"></i> : <i className="fa-solid fa-key"></i> }</button>
+            <h4>Function based</h4>
+            <input type={pass ? "text" : "password"} placeholder='enter password' name='pass' id='pass'></input>
+            <button onClick={handleInput}>{pass ? <i className="fa-regular fa-eye"></i> : <i className="fa-solid fa-key"></i> }</button>
         </div>
     );
 }

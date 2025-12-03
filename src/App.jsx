@@ -20,6 +20,7 @@ function App(props) {
       {/* <Counter_func/> */}
       {/* <Passwordfunc/> */}
       <Password/>
+      <Passwordfunc/>
     </div>
   );
 }

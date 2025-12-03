@@ -4,23 +4,24 @@ class Password extends Component {
     constructor(props) {
         super(props);
         this.state = {
-            showpass: false
+            pass: false
         }
     }
-    
+
     handleshow = () => {
         this.setState({
-            showpass: !(this.state.showpass)
+            pass: !(this.state.pass)
         })
     }
 
     render() {
         console.log(this.state.showpass);
-        
+
         return (
             <div>
-              <input type={this.state.showpass ? "text" : "password"} name="pass" id="pass" placeholder='enter password'/>
-              <button onClick={this.handleshow}>{this.state.showpass ? <i className="fa-regular fa-eye"></i> : <i className="fa-solid fa-key"></i>}</button>
+                <h4>class based</h4>
+                <input type={this.state.pass ? "text" : "password"} name="pass" id="pass" placeholder='enter password' />
+                <button onClick={this.handleshow}>{this.state.pass ? <i className="fa-regular fa-eye"></i> : <i className="fa-solid fa-key"></i>}</button>
             </div>
         );
     }
