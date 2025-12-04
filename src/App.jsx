@@ -9,11 +9,13 @@ import Passwordfunc from './container/password/Passwordfunc';
 import Password from './container/password/Password';
 import Timer from './container/timer/Timer';
 import Timerfunc from './container/timer/Timerfunc';
+import Product from './container/product/Product';
+import Productfunc from './container/product/Productfunc';
 
 function App(props) {
   return (
     <div>
-      <h1>Hello</h1>
+      {/* <h1>Hello</h1> */}
       {/* <Country/> */}
       {/* <CountryFunc/> */}
       {/* <Course/> */}
@@ -24,7 +26,9 @@ function App(props) {
       {/* <Password/> */}
       {/* <Passwordfunc/> */}
       {/* <Timer/> */}
-      <Timerfunc/>
+      {/* <Timerfunc/> */}
+      {/* <Product/> */}
+      <Productfunc/>
     </div>
   );
 }
