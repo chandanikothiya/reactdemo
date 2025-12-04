@@ -1,4 +1,5 @@
 import React from 'react';
+import 'bootstrap/dist/css/bootstrap.min.css';
 import Country from './container/country/Country';
 import CountryFunc from './container/country/countryfun/CountryFunc';
 import Course from './container/course/Course';

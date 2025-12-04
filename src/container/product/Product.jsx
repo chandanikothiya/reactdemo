@@ -32,7 +32,6 @@ class Product extends Component {
     render() {
         return (
             <div>
-                {this.state.product.length === 0 ? <i className="fa-solid fa-spinner"></i> : ""}
                 <div className="conatiner card-cont">
                     {this.state.product.map((v) => {
                         console.log(v);
@@ -48,17 +47,8 @@ class Product extends Component {
                                 </div>
                             </div>
                         )
-
                     })}
-
-
                 </div>
-
-                {/* {this.state.product.map((v) => {
-                    console.log(v);
-                    <div></div>
-                })} */}
-                {/* <h3>hello</h3> */}
             </div>
         );
     }
