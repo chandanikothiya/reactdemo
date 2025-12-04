@@ -7,6 +7,8 @@ import Counter from './container/counter/Counter';
 import Counter_func from './container/counter/Counter_func';
 import Passwordfunc from './container/password/Passwordfunc';
 import Password from './container/password/Password';
+import Timer from './container/timer/Timer';
+import Timerfunc from './container/timer/Timerfunc';
 
 function App(props) {
   return (
@@ -19,8 +21,10 @@ function App(props) {
       {/* <Counter/> */}
       {/* <Counter_func/> */}
       {/* <Passwordfunc/> */}
-      <Password/>
-      <Passwordfunc/>
+      {/* <Password/> */}
+      {/* <Passwordfunc/> */}
+      {/* <Timer/> */}
+      <Timerfunc/>
     </div>
   );
 }
