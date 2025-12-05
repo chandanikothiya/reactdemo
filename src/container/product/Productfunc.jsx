@@ -24,13 +24,12 @@ function Productfunc(props) {
 
     // console.log(product);
     console.log(search);
-
+    let filter = ''
 
     function FilterData() {
        console.log(product);
-       const filter = product.filter((v) => v.title == search)
+       filter = product.filter((v) => v.title.toLowerCase().includes(search.toLowerCase()))
        console.log(filter);
-       
     }
 
     FilterData();
@@ -54,7 +53,7 @@ function Productfunc(props) {
                         </Col> */}
 
                         {
-                            product.map((v) => {
+                            filter.map((v) => {
                                 return (
                                     <Col lg="4">
                                         <Card style={{ marginBottom: '20px' }}>
