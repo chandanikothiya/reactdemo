@@ -5,17 +5,32 @@ import Col from 'react-bootstrap/Col';
 import Button from 'react-bootstrap/Button';
 import Card from 'react-bootstrap/Card';
 import Form from 'react-bootstrap/Form';
+import Tab from 'react-bootstrap/Tab';
+import Tabs from 'react-bootstrap/Tabs';
+
 
 function Productfunc(props) {
     //1
     const [product, setProduct] = useState([]);
     const [search, setSearch] = useState('');
+    const [sort, setSort] = useState('');
+    let uniqueCategory = [];
 
     const productData = async () => {
         const response = await fetch("https://fakestoreapi.com/products");
         const data = await response.json();
+
+        //unique category
+        data.map((v) => {
+            if (!uniqueCategory.includes(v.category)) {
+                uniqueCategory.push(v.category)
+            }
+        })
+        console.log(uniqueCategory);
+
         setProduct(data);
     }
+    console.log(uniqueCategory);
 
     useEffect(() => {
         //3
@@ -24,36 +39,78 @@ function Productfunc(props) {
 
     // console.log(product);
     console.log(search);
-    let filter = ''
+    console.log(sort);
+
 
     function FilterData() {
-       console.log(product);
-       filter = product.filter((v) => v.title.toLowerCase().includes(search.toLowerCase()))
-       console.log(filter);
+        // console.log(product);
+
+        let filter = [];
+
+        filter = product.filter((v) =>
+            v.title.toLowerCase().includes(search.toLowerCase()) ||
+            v.description.toLowerCase().includes(search.toLowerCase()) ||
+            v.price.toString().includes(search)
+        );
+
+        if (sort === 'lh') {
+            //in a and b we got 2 object so write a.price
+            filter = filter.sort((a, b) => a.price - b.price);
+        } else if (sort === 'hl') {
+            filter = filter.sort((a, b) => b.price - a.price);
+        } else if (sort === 'az') {
+            filter = filter.sort((a, b) => a.title.localeCompare(b.title));
+        } else if (sort === 'za') {
+            filter = filter.sort((a, b) => b.title.localeCompare(a.title));
+        }
+
+        console.log(filter, sort);
+        return filter;
     }
 
-    FilterData();
+    const searchdata = FilterData();
 
     //2,4
     return (
         <Container>
             <h2 style={{ textAlign: 'center', marginTop: '20px', marginBottom: '20px' }}>Product</h2>
             <Form>
-                <Form.Group className="mb-3" controlId="exampleForm.ControlInput1">
-                    <Form.Label>Search Product</Form.Label>
+                <Form.Group className="mb-3" controlId="exampleForm.ControlInput1" style={{ display: 'flex', columnGap: '40px' }}>
                     <Form.Control type="email" placeholder="Search..." onChange={(e) => setSearch(e.target.value)} />
+
+                    <Form.Select aria-label="Default select example" onChange={(e) => setSort(e.target.value)}>
+                        <option value={0}>--Sort Product--</option>
+                        <option value="lh">Price: Low to High</option>
+                        <option value="hl">Price: High to Low</option>
+                        <option value="az">Title: A to Z</option>
+                        <option value="za">Title: Z to A</option>
+                    </Form.Select>
+
                 </Form.Group>
             </Form>
+
+            <Tabs
+                defaultActiveKey="profile"
+                id="uncontrolled-tab-example"
+                className="mb-3"
+            >
+                <Tab eventKey="home" title="Home">
+                    Tab content for Home
+                </Tab>
+                <Tab eventKey="profile" title="Profile">
+                    Tab content for Profile
+                </Tab>
+                <Tab eventKey="contact" title="Contact" disabled>
+                    Tab content for Contact
+                </Tab>
+            </Tabs>
+
             {
                 product.length === 0 ?
                     <h3>Loading...</h3> :
                     <Row>
-                        {/* <Col lg="5">
-                            <Form.Control type="text" placeholder="Search" />
-                        </Col> */}
-
                         {
-                            filter.map((v) => {
+                            searchdata.map((v) => {
                                 return (
                                     <Col lg="4">
                                         <Card style={{ marginBottom: '20px' }}>
