@@ -24,7 +24,7 @@ a:hover {
 
 body {
   margin: 0;
-  place-items: center;
+  /* place-items: center; */
   min-width: 320px;
   min-height: 100vh;
 }
@@ -93,4 +93,54 @@ button:focus-visible {
   display: flex;
   gap: 30px 30px;
   flex-wrap: wrap;
+}
+
+
+
+.formdata{
+  padding: 30px 60px;
+  box-shadow: 0 0 4px 0 rgba(0, 0, 0, 0.25);
+  margin: 0 auto;
+  margin-top: 30px;
+  border-radius: 10px;
+  text-align: center;
+  width: fit-content;
+}
+.formdata label{
+  display: block;
+  margin-top: 20px;
+  margin-bottom: 8px;
+  text-align: left;
+}
+.formdata input, .formdata select{
+  display: block;
+  width: 300px;
+  padding: 8px;
+  border-radius: 3px;
+  margin: 0 auto;
+}
+#fdbtn{
+  background-color:blue;
+  border: none;
+  border-radius: 10px;
+  width: 200px;
+  margin:0 auto;
+  margin-top: 40px;
+  color: white;
+  padding: 8px 0;
+}
+.formdata h2{
+  text-align: center;
+}
+.formdata span{
+  color: red;
+}
+.formdtable table{
+  text-align: center;
+  margin: 0 auto;
+  margin-top: 50px;
+}
+.formdtable th, .formdtable td{
+  padding: 5px 50px;
+  border: 2px solid black;
 }
