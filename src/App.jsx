@@ -30,8 +30,8 @@ function App(props) {
       {/* <Timer/> */}
       {/* <Timerfunc/> */}
       {/* <Product/> */}
-      {/* <Productfunc/> */}
-      <Formdata/>
+      <Productfunc/>
+      {/* <Formdata/> */}
     </div>
   );
 }

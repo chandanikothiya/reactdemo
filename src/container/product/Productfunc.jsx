@@ -14,20 +14,21 @@ function Productfunc(props) {
     const [product, setProduct] = useState([]);
     const [search, setSearch] = useState('');
     const [sort, setSort] = useState('');
-    let uniqueCategory = [];
+    const [uniqueCategory, setUniqueCategory] = useState([]);
+    const [changecat,setChangeCat] = useState('');
+    let categories = [];
 
     const productData = async () => {
         const response = await fetch("https://fakestoreapi.com/products");
         const data = await response.json();
 
-        //unique category
-        data.map((v) => {
-            if (!uniqueCategory.includes(v.category)) {
-                uniqueCategory.push(v.category)
+        data.forEach(v => {
+            if (!categories.includes(v.category)) {
+                categories.push(v.category);
             }
-        })
+        });
         console.log(uniqueCategory);
-
+        setUniqueCategory(categories);
         setProduct(data);
     }
     console.log(uniqueCategory);
@@ -64,7 +65,11 @@ function Productfunc(props) {
             filter = filter.sort((a, b) => b.title.localeCompare(a.title));
         }
 
-        console.log(filter, sort);
+        filter = filter.filter((v) => 
+            v.category === changecat
+        )
+
+        console.log(filter, sort,changecat);
         return filter;
     }
 
@@ -90,19 +95,17 @@ function Productfunc(props) {
             </Form>
 
             <Tabs
-                defaultActiveKey="profile"
+                defaultActiveKey={uniqueCategory[0]}
                 id="uncontrolled-tab-example"
                 className="mb-3"
+                onSelect={(k) => setChangeCat(k)}
             >
-                <Tab eventKey="home" title="Home">
-                    Tab content for Home
-                </Tab>
-                <Tab eventKey="profile" title="Profile">
-                    Tab content for Profile
-                </Tab>
-                <Tab eventKey="contact" title="Contact" disabled>
-                    Tab content for Contact
-                </Tab>
+                {
+                    uniqueCategory.map((v) => (
+                        <Tab eventKey={v} title={v}>
+                        </Tab>
+                    ))
+                }
             </Tabs>
 
             {

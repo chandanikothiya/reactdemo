@@ -9,11 +9,13 @@ function Formdata(props) {
     const [city, setCity] = useState('');
     const [nameerr, setNameErr] = useState('');
     const [doberr, setDobErr] = useState('');
+    const[cityerr,setCityErr] = useState('');
 
     let ferr = false;
     // console.log(name,dob,city);
 
     function handleSubmit() {
+        
         event.preventDefault();
         console.log(name === "", isNaN(name));
 
@@ -30,20 +32,20 @@ function Formdata(props) {
         const cdate = new Date();
 
         if (dob === "") {
-            setDOBErr("Pls Select Date");
+            setDobErr("Pls Select Date");
             ferr = true;
         } else if (dobdate > cdate) {
-            setDOBErr("Pls Select Past Date");
+            setDobErr("Pls Select Past Date");
             ferr = true;
         } else {
-            document.querySelector("#dberr").innerHTML = "";
+            setDobErr("");
         }
 
-        if (city === "0") {
-            document.querySelector("#cerr").innerHTML = "Pls Select City";
+        if (city === "0" || city === "") {
+            setCityErr("Pls Select City");
             ferr = true;
         } else {
-            document.querySelector("#cerr").innerHTML = "";
+            setCityErr("");
         }
         // console.log(data);
         if (!ferr) {
@@ -53,35 +55,14 @@ function Formdata(props) {
                 dob: dob,
                 city: city
             }
-            setFData(obj)
-            console.log(fdata);
+            setFData(obj);
 
-
-            document.querySelector("#ninput").value = "";
-            document.querySelector("#dinput").value = "";
-            document.querySelector("#cinput").value = 0;
+            setName("");
+            setDOB("");
+            setCity("");
+            console.log(name);
         }
-        // console.log(fdata);
-
-
-        // let print = "";
-
-        // fdata.map((v) => {
-        //     print = print + `
-        //     <tr>
-        //         <td>${v.name}</td>
-        //         <td>${v.dob}</td>
-        //         <td>${v.city}</td>
-        //     </tr>
-        //     `
-        // })
-        console.log(fdata);
-        // fdata.map((v) => {
-        //     console.log(v.name);
-
-        // })
-
-        // document.querySelector("#tbody").innerHTML = print
+       
     }
 
     return (
@@ -90,7 +71,7 @@ function Formdata(props) {
             <form className='formdata' onSubmit={handleSubmit}>
                 <h2>Form</h2>
                 <label>Name:</label>
-                <input type='text' placeholder='Enter Name' id='ninput' onChange={(e) => setName(e.target.value)}></input>
+                <input type='text' placeholder='Enter Name' id='ninput' value={name} onChange={(e) => setName(e.target.value)}></input>
                 <span id='nerr'>
                     {
                         name == "" ? nameerr : ""
@@ -98,15 +79,15 @@ function Formdata(props) {
                 </span>
 
                 <label>DOB</label>
-                <input type="date" id="dinput" onChange={(e) => setDOB(e.target.value)} />
-                <span id='dberr'>
+                <input type="date" id="dinput" value={dob}  onChange={(e) => setDOB(e.target.value)} />
+                <span>
                     {
-                       doberr != "" ? doberr : ""
+                        doberr !== "" ? doberr : ""
                     }
                 </span>
 
                 <label>City</label>
-                <select id='cinput' onChange={(e) => setCity(e.target.value)}>
+                <select id='cinput' onChange={(e) => setCity(e.target.value)} value={city}>
                     <option value={0}>--Select City--</option>
                     <option value="surat">Surat</option>
                     <option value="vapi">Vapi</option>
@@ -115,7 +96,11 @@ function Formdata(props) {
                     <option value="morbi">Morbi</option>
                     <option value="bardoli">Bardoli</option>
                 </select>
-                <span id='cerr'></span>
+                <span>
+                    { 
+                        cityerr !== "" ? cityerr : ""
+                    }
+                </span>
 
                 <input type="submit" value="Submit" id='fdbtn' />
             </form>
