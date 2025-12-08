@@ -15,7 +15,7 @@ function Productfunc(props) {
     const [search, setSearch] = useState('');
     const [sort, setSort] = useState('');
     const [uniqueCategory, setUniqueCategory] = useState([]);
-    const [changecat,setChangeCat] = useState('');
+    const [changecat, setChangeCat] = useState('');
     let categories = [];
 
     const productData = async () => {
@@ -30,6 +30,7 @@ function Productfunc(props) {
         console.log(uniqueCategory);
         setUniqueCategory(categories);
         setProduct(data);
+        // setChangeCat(uniqueCategory[0])
     }
     console.log(uniqueCategory);
 
@@ -65,15 +66,30 @@ function Productfunc(props) {
             filter = filter.sort((a, b) => b.title.localeCompare(a.title));
         }
 
-        filter = filter.filter((v) => 
-            v.category === changecat
-        )
+        console.log(uniqueCategory[0], changecat);
 
-        console.log(filter, sort,changecat);
+        if (changecat) {
+            filter = filter.filter((v) =>
+                v.category === changecat
+            )
+        }
+        // } else {
+        //     filter = filter.filter((v) =>
+        //         v.category === uniqueCategory[0]
+        //     )
+        // }
+
+        // filter = filter.filter((v) =>
+        //     v.category === changecat
+        // )
+
+        console.log(filter, sort, changecat);
         return filter;
     }
 
     const searchdata = FilterData();
+
+    console.log("uniqueCategory", uniqueCategory, changecat);
 
     //2,4
     return (
@@ -95,13 +111,15 @@ function Productfunc(props) {
             </Form>
 
             <Tabs
-                defaultActiveKey={uniqueCategory[0]}
+                defaultActiveKey="all"
                 id="uncontrolled-tab-example"
                 className="mb-3"
                 onSelect={(k) => setChangeCat(k)}
             >
+                <Tab eventKey="all" title="All Product">
+                </Tab>
                 {
-                    uniqueCategory.map((v) => (
+                    uniqueCategory.map((v, i) => (
                         <Tab eventKey={v} title={v}>
                         </Tab>
                     ))
