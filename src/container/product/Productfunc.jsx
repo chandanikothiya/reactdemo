@@ -18,21 +18,6 @@ function Productfunc(props) {
     const [changecat, setChangeCat] = useState('all');
     const [cuurentpage, setCurrentPage] = useState(1);
 
-    //pagination :- we need to first decide hoe many item display on 1 page,
-    // then how many pages we need for pagination,then display page no in 
-    // paginasion using Array.from({length:pages});
-
-    let itemperpage = 5;
-    let totalpages = Math.ceil(product.length / itemperpage);
-    console.log(totalpages);
-
-    // const x = Array.from("hello");
-    // console.log(x);
-
-    const displaypageno = Array.from({ length: totalpages });
-    console.log(displaypageno);
-
-
     const productData = async () => {
         const response = await fetch("https://fakestoreapi.com/products");
         const data = await response.json();
@@ -56,6 +41,10 @@ function Productfunc(props) {
         productData();
     }, []);
 
+    useEffect(() => {
+        setCurrentPage(1)
+    }, [search, sort, changecat])
+
     // console.log(product);
     // console.log(search);
     // console.log(sort);
@@ -63,9 +52,9 @@ function Productfunc(props) {
     function FilterData() {
         // console.log(product);
 
-        let filter = [];
+        let filterdata = [];
 
-        filter = product.filter((v) =>
+        filterdata = product.filter((v) =>
             v.title.toLowerCase().includes(search.toLowerCase()) ||
             v.description.toLowerCase().includes(search.toLowerCase()) ||
             v.price.toString().includes(search)
@@ -73,28 +62,43 @@ function Productfunc(props) {
 
         if (sort === 'lh') {
             //in a and b we got 2 object so write a.price
-            filter = filter.sort((a, b) => a.price - b.price);
+            filterdata = filterdata.sort((a, b) => a.price - b.price);
         } else if (sort === 'hl') {
-            filter = filter.sort((a, b) => b.price - a.price);
+            filterdata = filterdata.sort((a, b) => b.price - a.price);
         } else if (sort === 'az') {
-            filter = filter.sort((a, b) => a.title.localeCompare(b.title));
+            filterdata = filterdata.sort((a, b) => a.title.localeCompare(b.title));
         } else if (sort === 'za') {
-            filter = filter.sort((a, b) => b.title.localeCompare(a.title));
+            filterdata = filterdata.sort((a, b) => b.title.localeCompare(a.title));
         }
 
         console.log(uniqueCategory[changecat], changecat);
 
         if (changecat !== 'all') {
-            filter = filter.filter((v) =>
+            filterdata = filterdata.filter((v) =>
                 v.category === uniqueCategory[changecat]
             )
         }
-        console.log(filter, sort, changecat);
-        return filter;
+        console.log(filterdata, sort, changecat);
+        return filterdata;
     }
 
     const searchdata = FilterData();
     // console.log("uniqueCategory", uniqueCategory, changecat);
+
+
+    //pagination :- we need to first decide hoe many item display on 1 page,
+    // then how many pages we need for pagination,then display page no in 
+    // paginasion using Array.from({length:pages});
+
+    let itemperpage = 5;
+    let totalpages = Math.ceil(searchdata.length / itemperpage);
+    console.log(totalpages);
+
+    // const x = Array.from("hello");
+    // console.log(x);
+
+    const displaypageno = Array.from({ length: totalpages });
+    console.log(displaypageno);
 
     function pagintedData() {
         const startindex = (cuurentpage - 1) * itemperpage;
@@ -106,20 +110,8 @@ function Productfunc(props) {
         return pdata;
     }
 
-    function handlePrevious() {
-        if (cuurentpage > 1) {
-            setCurrentPage(cuurentpage - 1);
-        }
-    }
-
-    function handleNext() {
-        if (cuurentpage < displaypageno.length) {
-            setCurrentPage(cuurentpage + 1)
-        }
-    }
-
     const pagedata = pagintedData();
-    // console.log(pagedata);
+    // console.log(pagedata,cuurentpage);
 
     //2,4
     return (
@@ -187,15 +179,15 @@ function Productfunc(props) {
                     </Row>
             }
 
-            <Pagination>
-                <Pagination.Prev disabled={cuurentpage === 1} onClick={handlePrevious} />
+            <Pagination className="d-flex justify-content-center">
+                <Pagination.Prev disabled={cuurentpage === 1} onClick={() => setCurrentPage(cuurentpage - 1)} />
                 {
-                    //use _ insted of v because we don not need v and we dont skip write v so use _
+                    //use _ insted of v because we don not need v and we dont skip write v so use _ , (cuurentpage-1 === i)
                     displaypageno.map((_, i) => (
-                        <Pagination.Item onClick={() => setCurrentPage(i + 1)}>{i + 1}</Pagination.Item>
+                        <Pagination.Item active={cuurentpage === i + 1} onClick={() => setCurrentPage(i + 1)} >{i + 1}</Pagination.Item>
                     ))
                 }
-                <Pagination.Next disabled={cuurentpage === totalpages} onClick={handleNext} />
+                <Pagination.Next disabled={cuurentpage === totalpages} onClick={() => setCurrentPage(cuurentpage + 1)} />
             </Pagination>
         </Container>
     );
