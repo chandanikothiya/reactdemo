@@ -13,6 +13,7 @@ import Timerfunc from './container/timer/Timerfunc';
 import Product from './container/product/Product';
 import Productfunc from './container/product/Productfunc';
 import Formdata from './container/06_12_exam1/Formdata';
+import StudForm from './container/form/StudForm';
 
 function App(props) {
   return (
@@ -30,8 +31,9 @@ function App(props) {
       {/* <Timer/> */}
       {/* <Timerfunc/> */}
       {/* <Product/> */}
-      <Productfunc/>
+      {/* <Productfunc/> */}
       {/* <Formdata/> */}
+      <StudForm/>
     </div>
   );
 }
