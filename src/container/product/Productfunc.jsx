@@ -7,7 +7,7 @@ import Card from 'react-bootstrap/Card';
 import Form from 'react-bootstrap/Form';
 import Tab from 'react-bootstrap/Tab';
 import Tabs from 'react-bootstrap/Tabs';
-
+import Pagination from 'react-bootstrap/Pagination';
 
 function Productfunc(props) {
     //1
@@ -15,12 +15,29 @@ function Productfunc(props) {
     const [search, setSearch] = useState('');
     const [sort, setSort] = useState('');
     const [uniqueCategory, setUniqueCategory] = useState([]);
-    const [changecat, setChangeCat] = useState('');
-    let categories = [];
+    const [changecat, setChangeCat] = useState('all');
+    const [cuurentpage, setCurrentPage] = useState(1);
+
+    //pagination :- we need to first decide hoe many item display on 1 page,
+    // then how many pages we need for pagination,then display page no in 
+    // paginasion using Array.from({length:pages});
+
+    let itemperpage = 5;
+    let totalpages = Math.ceil(product.length / itemperpage);
+    console.log(totalpages);
+
+    // const x = Array.from("hello");
+    // console.log(x);
+
+    const displaypageno = Array.from({ length: totalpages });
+    console.log(displaypageno);
+
 
     const productData = async () => {
         const response = await fetch("https://fakestoreapi.com/products");
         const data = await response.json();
+
+        let categories = [];
 
         data.forEach(v => {
             if (!categories.includes(v.category)) {
@@ -32,17 +49,16 @@ function Productfunc(props) {
         setProduct(data);
         // setChangeCat(uniqueCategory[0])
     }
-    console.log(uniqueCategory);
+    // console.log(uniqueCategory);
 
     useEffect(() => {
         //3
-        productData()
+        productData();
     }, []);
 
     // console.log(product);
-    console.log(search);
-    console.log(sort);
-
+    // console.log(search);
+    // console.log(sort);
 
     function FilterData() {
         // console.log(product);
@@ -66,30 +82,44 @@ function Productfunc(props) {
             filter = filter.sort((a, b) => b.title.localeCompare(a.title));
         }
 
-        console.log(uniqueCategory[0], changecat);
+        console.log(uniqueCategory[changecat], changecat);
 
-        if (changecat) {
+        if (changecat !== 'all') {
             filter = filter.filter((v) =>
-                v.category === changecat
+                v.category === uniqueCategory[changecat]
             )
         }
-        // } else {
-        //     filter = filter.filter((v) =>
-        //         v.category === uniqueCategory[0]
-        //     )
-        // }
-
-        // filter = filter.filter((v) =>
-        //     v.category === changecat
-        // )
-
         console.log(filter, sort, changecat);
         return filter;
     }
 
     const searchdata = FilterData();
+    // console.log("uniqueCategory", uniqueCategory, changecat);
 
-    console.log("uniqueCategory", uniqueCategory, changecat);
+    function pagintedData() {
+        const startindex = (cuurentpage - 1) * itemperpage;
+        const endindex = startindex + itemperpage;
+
+        // console.log(startindex,endindex,searchdata.slice(startindex,endindex));
+
+        const pdata = searchdata.slice(startindex, endindex);
+        return pdata;
+    }
+
+    function handlePrevious() {
+        if (cuurentpage > 1) {
+            setCurrentPage(cuurentpage - 1);
+        }
+    }
+
+    function handleNext() {
+        if (cuurentpage < displaypageno.length) {
+            setCurrentPage(cuurentpage + 1)
+        }
+    }
+
+    const pagedata = pagintedData();
+    // console.log(pagedata);
 
     //2,4
     return (
@@ -97,7 +127,7 @@ function Productfunc(props) {
             <h2 style={{ textAlign: 'center', marginTop: '20px', marginBottom: '20px' }}>Product</h2>
             <Form>
                 <Form.Group className="mb-3" controlId="exampleForm.ControlInput1" style={{ display: 'flex', columnGap: '40px' }}>
-                    <Form.Control type="email" placeholder="Search..." onChange={(e) => setSearch(e.target.value)} />
+                    <Form.Control type="text" placeholder="Search..." onChange={(e) => setSearch(e.target.value)} />
 
                     <Form.Select aria-label="Default select example" onChange={(e) => setSort(e.target.value)}>
                         <option value={0}>--Sort Product--</option>
@@ -111,7 +141,7 @@ function Productfunc(props) {
             </Form>
 
             <Tabs
-                defaultActiveKey="all"
+                defaultActiveKey={changecat}
                 id="uncontrolled-tab-example"
                 className="mb-3"
                 onSelect={(k) => setChangeCat(k)}
@@ -120,18 +150,18 @@ function Productfunc(props) {
                 </Tab>
                 {
                     uniqueCategory.map((v, i) => (
-                        <Tab eventKey={v} title={v}>
+                        <Tab eventKey={i} title={v}>
                         </Tab>
                     ))
                 }
             </Tabs>
 
             {
-                product.length === 0 ?
+                pagedata.length === 0 ?
                     <h3>Loading...</h3> :
                     <Row>
                         {
-                            searchdata.map((v) => {
+                            pagedata.map((v) => {
                                 return (
                                     <Col lg="4">
                                         <Card style={{ marginBottom: '20px' }}>
@@ -156,6 +186,17 @@ function Productfunc(props) {
                         }
                     </Row>
             }
+
+            <Pagination>
+                <Pagination.Prev disabled={cuurentpage === 1} onClick={handlePrevious} />
+                {
+                    //use _ insted of v because we don not need v and we dont skip write v so use _
+                    displaypageno.map((_, i) => (
+                        <Pagination.Item onClick={() => setCurrentPage(i + 1)}>{i + 1}</Pagination.Item>
+                    ))
+                }
+                <Pagination.Next disabled={cuurentpage === totalpages} onClick={handleNext} />
+            </Pagination>
         </Container>
     );
 }
