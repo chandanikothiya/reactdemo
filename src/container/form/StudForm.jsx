@@ -6,8 +6,8 @@ import Button from 'react-bootstrap/Button';
 function StudForm(props) {
 
     const [formdata, setFormData] = useState({ name: '', dob: '', city: '' });
-    const [errordata,setErrorData] = useState({});
-    const [validated, setValidated] = useState(false);
+    //  const [validated, setValidated] = useState(false);
+    const [errordata, setErrorData] = useState({});
 
     function handleChange(e) {
         console.log(e.target.name, e.target.value, { [e.target.name]: e.target.value });
@@ -19,52 +19,96 @@ function StudForm(props) {
         // console.log(formdata);
 
         let allerror = {};
+        let formerr = false;
 
         var regex = /^[a-zA-Z ]{2,30}$/;
         console.log(regex.test(formdata.name));
-        
+
         if (formdata.name === "") {
             allerror.nameerr = "Pls Enter Name"
+            formerr = true;
         } else if (!regex.test(formdata.name)) {
             allerror.nameerr = "Pls Enter Valid Name"
+            formerr = true;
         }
         else {
             allerror.nameerr = ""
         }
 
-        console.log(allerror);
+        if (formdata.dob === "") {
+            allerror.doberr = "Pls Selcte Date"
+            formerr = true;
+        } else if (new Date(formdata.dob) > new Date()) {
+            allerror.doberr = "Pls Select Past Date"
+            formerr = true;
+        } else {
+            allerror.doberr = ""
+        }
+
+        // if (formdata.dob === "") {
+        //     allerror.doberr = "Pls Selcte Date"
+        // } else {
+        //     if (new Date(formdata.dob) > new Date()) {
+        //         allerror.doberr = "Pls Select Past Date"
+        //     } else {
+        //         allerror.doberr = ""
+        //     }
+        // }
+
+        if (formdata.city === "") {
+            allerror.cityerr = "pls select city"
+            formerr = true;
+        } else {
+            allerror.cityerr = ""
+        }
+
+        console.log(allerror,!formerr);
         setErrorData(allerror);
-        setValidated(true);
+
+        if (!formerr) {
+           setFormData({ name: '', dob: '', city: '' });
+           setErrorData({});
+           e.target.reset();
+        }
+        console.log(allerror,validated);
     }
-console.log(errordata);
+    console.log(errordata);
 
     return (
         <Container>
-            <Form noValidate validated={validated} onSubmit={handleSubmit}>
+            <Form onSubmit={handleSubmit}>
                 <Form.Group className="mb-3" controlId="name">
                     <Form.Label>Name</Form.Label>
                     <Form.Control type="text"
                         name='name'
                         placeholder='Enter Name'
-                        required 
+                        value={formdata.name}
                         onChange={handleChange}
+                        isInvalid={!!errordata.nameerr}
                     />
                     <Form.Control.Feedback type="invalid">
-                        {errordata?errordata.nameerr:null}
+                        {errordata?.nameerr}
                     </Form.Control.Feedback>
                 </Form.Group>
                 <Form.Group className="mb-3" controlId="dob">
                     <Form.Label>Date Of Birth</Form.Label>
                     <Form.Control type="date"
                         name='dob'
+                        value={formdata.dob}
                         onChange={handleChange}
+                        isInvalid={!!errordata.doberr}
                     />
+                    <Form.Control.Feedback type="invalid">
+                        {errordata?.doberr}
+                    </Form.Control.Feedback>
                 </Form.Group>
                 <Form.Group className="mb-3" controlId="dob">
                     <Form.Label>City</Form.Label>
                     <Form.Select aria-label="city"
                         name='city'
+                        value={formdata.city}
                         onChange={handleChange}
+                        isInvalid={!!errordata.cityerr}
                     >
                         <option value={''}>--Select City--</option>
                         <option value="surat">Surat</option>
@@ -74,6 +118,9 @@ console.log(errordata);
                         <option value="morbi">Morbi</option>
                         <option value="bardoli">Bardoli</option>
                     </Form.Select>
+                    <Form.Control.Feedback type="invalid">
+                        {errordata?.cityerr}
+                    </Form.Control.Feedback>
                 </Form.Group>
                 <Button type="submit">Submit form</Button>
             </Form>
