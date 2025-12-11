@@ -62,7 +62,7 @@ function StudForm(props) {
             allerror.cityerr = ""
         }
 
-        console.log(allerror,!formerr);
+        console.log(allerror,!allerror.nameerr); //jo string hoi to false rteurn  otherwise retun true
         setErrorData(allerror);
 
         if (!formerr) {
@@ -72,7 +72,8 @@ function StudForm(props) {
         }
         console.log(allerror,validated);
     }
-    console.log(errordata);
+    
+    console.log(errordata,!errordata.nameerr && formdata.name);
 
     return (
         <Container>
@@ -85,6 +86,7 @@ function StudForm(props) {
                         value={formdata.name}
                         onChange={handleChange}
                         isInvalid={!!errordata.nameerr}
+                        isValid={!errordata.nameerr && formdata.name} //false && true  => true / true = true
                     />
                     <Form.Control.Feedback type="invalid">
                         {errordata?.nameerr}
@@ -97,6 +99,7 @@ function StudForm(props) {
                         value={formdata.dob}
                         onChange={handleChange}
                         isInvalid={!!errordata.doberr}
+                        isValid={!errordata.doberr && formdata.dob}
                     />
                     <Form.Control.Feedback type="invalid">
                         {errordata?.doberr}
@@ -109,6 +112,7 @@ function StudForm(props) {
                         value={formdata.city}
                         onChange={handleChange}
                         isInvalid={!!errordata.cityerr}
+                        isValid={!errordata.cityerr && formdata.city}
                     >
                         <option value={''}>--Select City--</option>
                         <option value="surat">Surat</option>
