@@ -12,12 +12,18 @@ import Timer from './container/timer/Timer';
 import Timerfunc from './container/timer/Timerfunc';
 import Product from './container/product/Product';
 import Productfunc from './container/product/Productfunc';
-import Formdata from './container/06_12_exam1/Formdata';
+// import Formdata from './container/06_12_exam1/Formdata';
 import StudForm from './container/form/StudForm';
+import Counter2 from './container/Counter2/Counter2';
+import { Provider } from 'react-redux';
+import { storeConfig } from './redux/store';
 
 function App(props) {
+
+  const store = storeConfig();
+
   return (
-    <div>
+    <Provider store={store}>
       {/* <h1>Hello</h1> */}
       {/* <Country/> */}
       {/* <CountryFunc/> */}
@@ -33,8 +39,9 @@ function App(props) {
       {/* <Product/> */}
       {/* <Productfunc/> */}
       {/* <Formdata/> */}
-      <StudForm/>
-    </div>
+      {/* <StudForm/> */}
+      <Counter2/>
+    </Provider>
   );
 }
 
